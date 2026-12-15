@@ -114,7 +114,8 @@ Edit `src/data/avatar-settings.json`:
 | Setting | Current behavior |
 | --- | --- |
 | `initialCameoDelayMs: 900` | Greet after 0.9 seconds; use `null` to skip the opening cameo. |
-| `cameoDelayMs: [10000, 18000]` | Wait a random 10–18 seconds after each cameo finishes. |
+| `repeatCameos: false` | Disable automatic repeats. Set to `true` to re-enable them. |
+| `cameoDelayMs: [10000, 18000]` | When repeats are enabled, wait a random 10–18 seconds before the next cameo. |
 | `portraitHint.enabled: true` | Show the temporary hint above the portrait. Set to `false` to hide it. |
 | `portraitHint.durationMs: 8000` | Reveal and dissolve the hint in pixel tiles over 8 seconds. |
 | `portraitHint.hoverText` / `touchText` | Wording for mouse and touch devices. |

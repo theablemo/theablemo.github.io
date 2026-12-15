@@ -59,6 +59,7 @@ export function mountPortrait(button: HTMLButtonElement, renderer: AvatarRendere
     if (mode) return;
     cancel();
     if (!usable() || !animated() || hovering || focused) return;
+    if (!initialPending && !settings.repeatCameos) return;
     const [min, max] = settings.cameoDelayMs;
     const delay = initialPending ? settings.initialCameoDelayMs! : min + Math.random() * (max - min);
     timer = window.setTimeout(() => void start('cameo'), delay);

@@ -404,16 +404,8 @@ test("portrait waves first, cycles on hover, exits immediately, and supports tap
   h.dom.window.close();
 });
 
-test("automatic cameos finish; visibility and offscreen pauses do not build a backlog", async () => {
+test("the opening cameo waits for the portrait to be visible", async () => {
   const h = await harness();
-  await h.step(46000);
-  assert.equal(h.portrait.dataset.avatar, "true");
-  assert.equal(h.portrait.dataset.gesture, "wave");
-  await h.step(2300);
-  assert.equal(h.portrait.dataset.avatar, "true");
-  assert.notEqual(h.portrait.dataset.gesture, "wave", "cameo has a second, random expression");
-  await h.step(2300);
-  assert.equal(h.portrait.dataset.avatar, "false");
   await h.visibility(true);
   await h.step(100000);
   assert.equal(h.timers.size, 0);
@@ -424,7 +416,7 @@ test("automatic cameos finish; visibility and offscreen pauses do not build a ba
   await h.step(100000);
   assert.equal(h.portrait.dataset.avatar, "false");
   await h.intersection(true);
-  await h.step(46000);
+  await h.step(settings.initialCameoDelayMs);
   assert.equal(h.portrait.dataset.avatar, "true");
   h.dom.window.close();
 });
@@ -906,7 +898,7 @@ test("a slow first image gets a full wave; late images cannot reopen a pointer e
   late.pointer('pointerleave');
   await late.resolveImages();
   assert.equal(late.portrait.dataset.avatar, 'false');
-  assert.equal(late.timers.size, 1, 'only the next scheduled cameo remains');
+  assert.equal(late.timers.size, 0, 'leaving the portrait clears all preview timers');
   late.dom.window.close();
 });
 
@@ -1014,7 +1006,7 @@ test("sustained wheel bursts keep moving while new targets arrive every frame", 
 });
 
 
-test("opening greeting uses its own delay, then repeats within the configured interval", async () => {
+test("the opening greeting plays once, and hover can start another preview", async () => {
   const h = await harness();
   assert.equal(h.portrait.dataset.avatar, 'false');
   assert.equal(h.doc.querySelector('#portrait-hint').hidden, false);
@@ -1023,13 +1015,25 @@ test("opening greeting uses its own delay, then repeats within the configured in
   await h.step(1);
   assert.equal(h.portrait.dataset.gesture, 'wave');
   await h.step(2300);
+  assert.equal(h.portrait.dataset.avatar, 'true');
+  assert.notEqual(h.portrait.dataset.gesture, 'wave', 'the greeting includes a second expression');
   await h.step(2300);
   assert.equal(h.portrait.dataset.avatar, 'false');
-  const [next] = [...h.timers.values()];
-  const delay = next.at - h.w.performance.now();
-  assert.ok(delay >= settings.cameoDelayMs[0] && delay <= settings.cameoDelayMs[1]);
-  await h.step(delay);
+  assert.equal(h.timers.size, 0);
+  await h.visibility(true);
+  await h.visibility(false);
+  await h.intersection(false);
+  await h.intersection(true);
+  await h.step(settings.cameoDelayMs[1] * 2);
+  assert.equal(h.portrait.dataset.avatar, 'false');
+  assert.equal(h.timers.size, 0);
+  h.pointer('pointerenter');
+  await h.flush();
+  assert.equal(h.portrait.dataset.avatar, 'true');
   assert.equal(h.portrait.dataset.gesture, 'wave');
+  h.pointer('pointerleave');
+  assert.equal(h.portrait.dataset.avatar, 'false');
+  assert.equal(h.timers.size, 0);
   h.dom.window.close();
 });
 
