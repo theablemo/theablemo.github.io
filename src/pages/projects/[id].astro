@@ -18,3 +18,34 @@ const p = entry.data;
   <div slot="metadata" class="project-metadata">{p.venue && <Venue name={p.venue} />}<Resources items={p.resources} /></div>
   <Content />
 </Reading>
+<script>
+  const clips = document.querySelectorAll<HTMLVideoElement>('video[data-play-in-view]');
+  if (clips.length && 'IntersectionObserver' in window) {
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    // Keep native controls usable and respect a reader's manual pause on re-entry.
+    const pausedByScroll = new WeakSet<HTMLVideoElement>();
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const clip = entry.target as HTMLVideoElement;
+        if (entry.intersectionRatio >= 0.4) {
+          if (clip.played.length === 0 || pausedByScroll.delete(clip)) {
+            clip.play().catch(() => {}); // Autoplay may be blocked by the browser.
+          }
+        } else if (!clip.paused) {
+          pausedByScroll.add(clip);
+          clip.pause();
+        }
+      }
+    }, { threshold: 0.4 });
+
+    function updateMotion() {
+      observer.disconnect();
+      for (const clip of clips) {
+        if (motion.matches) clip.pause();
+        else observer.observe(clip);
+      }
+    }
+    motion.addEventListener('change', updateMotion);
+    updateMotion();
+  }
+</script>
