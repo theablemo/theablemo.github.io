@@ -4,8 +4,10 @@ venue: "UIST ’26"
 year: "2026"
 tagline: "Useful information, without leaving the conversation."
 description: "A meeting companion that brings source-grounded text and glanceable visualizations into the flow of a conversation."
-image: "/assets/insighttoast.png"
-alt: "InsightToast figure showing information retrieval, peripheral presentation, and user control."
+image: "/assets/insighttoast-thumbnail.webp"
+alt: "InsightToast interface showing a conversation question, sourced insights, and a chart about corporate tax rates."
+cover: "/assets/insighttoast.png"
+coverAlt: "InsightToast figure showing information retrieval, peripheral presentation, and user control."
 coverCaption: "InsightToast: information retrieval, peripheral presentation, and user control."
 coverWidth: 2200
 coverHeight: 573
