@@ -9,11 +9,12 @@ interface Media { src: string; alt: string; caption?: string; width?: number; he
 interface Props {
   title: string; description: string; deck?: string;
   archive: string; archiveLabel: string; cover?: Media; gallery?: Media[]; sample?: boolean;
+  class?: string;
 }
-const { title, description, deck = description, archive, archiveLabel, cover, gallery = [], sample = false } = Astro.props;
+const { title, description, deck = description, archive, archiveLabel, cover, gallery = [], sample = false, class: className } = Astro.props;
 ---
 <Site title={title} description={description}>
-  <main class="page reading-page" id="main" tabindex="-1">
+  <main class:list={['page', 'reading-page', className]} id="main" tabindex="-1">
     <a class="back-link" href={archive}><Icon name="arrow" />{archiveLabel}</a>
     <article data-image-gallery>
       <header class="entry-header">

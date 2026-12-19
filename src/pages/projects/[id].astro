@@ -12,7 +12,7 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 const p = entry.data;
 ---
-<Reading title={p.name} description={p.description} deck={p.tagline} archive="/projects/" archiveLabel={site.labels.allWork}
+<Reading class="project-page" title={p.name} description={p.description} deck={p.tagline} archive="/projects/" archiveLabel={site.labels.allWork}
   cover={(p.cover || p.image) ? { src: p.cover || p.image!, alt: p.cover ? (p.coverAlt || '') : (p.alt || ''), caption: p.coverCaption, width: p.coverWidth, height: p.coverHeight } : undefined}
   gallery={p.gallery}>
   <div slot="metadata" class="project-metadata">{p.venue && <Venue name={p.venue} />}<Resources items={p.resources} /></div>

@@ -78,6 +78,25 @@ body:focus { outline: none; }
 .gallery-grid > :only-child { max-width: 640px; grid-column: 1 / -1; }
 .entry-navigation { padding-top: 22px; border-top: 1px solid var(--line); }
 
+.project-page {
+  --project-text-width: 44rem;
+  max-width: 1040px;
+}
+.project-page :is(.entry-header, .body-copy, .gallery-heading, .entry-navigation, .footer),
+.project-page article > .reading-figure figcaption {
+  max-width: var(--project-text-width);
+  margin-inline: auto;
+}
+.project-page > .back-link {
+  margin-inline-start: max(0px, calc((100% - var(--project-text-width)) / 2));
+}
+.project-page .entry-header { margin-top: 16px; text-align: center; }
+.project-page .entry-header :is(h1, .deck) { margin-inline: auto; }
+.project-page .deck { max-width: 54ch; text-wrap: balance; }
+.project-page :is(.entry-meta, .project-metadata, .project-metadata .resources) { justify-content: center; }
+.project-page article > .reading-figure img { padding: 0; }
+.project-page .body-copy .reading-figure { margin-inline: auto; }
+
 /* Native dialog provides focus containment, Escape and an inert page behind it. */
 .image-viewer {
   width: min(1240px, calc(100% - 48px)); max-width: none;

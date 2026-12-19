@@ -34,8 +34,8 @@ That’s the question [Matt Brehmer](https://mattbrehmer.ca/) and I explored wit
 
 We used this scenario in our [video](https://www.youtube.com/watch?v=CMbtV4WmXAA). At one point, Matt wonders aloud how fiscal conditions compare across the two groups of countries. Nobody asks InsightToast to do anything. A small notification (a *toast*) appears with the title *International Corporate Tax Rates*.
 
-<figure class="reading-figure">
-  <video data-play-in-view muted loop playsinline controls preload="metadata" width="800" height="900" style="display:block;width:100%;max-width:440px;height:auto;margin:auto;border-radius:12px" aria-label="A participant opens the International Corporate Tax Rates notification to see a bar chart in the sidebar." src="/assets/uploads/insighttoast/01-toast-to-insight.mp4"></video>
+<figure class="reading-figure" style="max-width:440px">
+  <video data-play-in-view muted loop playsinline controls preload="metadata" width="800" height="900" style="display:block;width:100%;height:auto;border-radius:12px" aria-label="A participant opens the International Corporate Tax Rates notification to see a bar chart in the sidebar." src="/assets/uploads/insighttoast/01-toast-to-insight.mp4"></video>
   <figcaption>Opening a toast reveals the comparison alongside related findings from the discussion.</figcaption>
 </figure>
 
