@@ -528,7 +528,7 @@ details[open] > summary > .expand {
 }
 .project-art {
   display: block;
-  aspect-ratio: 1.85;
+  aspect-ratio: 4 / 3;
   border-radius: 12px;
   background: var(--surface);
   overflow: hidden;
@@ -541,8 +541,19 @@ details[open] > summary > .expand {
   padding: 14px;
   transition: transform 0.3s var(--ease);
 }
-.project-art:hover > img {
+.project-art:not(.project-art--insighttoast, .project-art--ainsight):hover > img {
   transform: scale(1.025);
+}
+.project-art--insighttoast {
+  background: linear-gradient(110deg, #f9fbfc, #eaf0f6);
+}
+.project-art--insighttoast > img {
+  background: transparent;
+  padding: 0;
+}
+.project-art--ainsight > img {
+  background: #13151c;
+  padding: 0;
 }
 .project-title {
   display: flex;

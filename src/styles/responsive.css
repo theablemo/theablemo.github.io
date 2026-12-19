@@ -160,9 +160,6 @@
   .project-title h3 {
     font-size: 22px;
   }
-  .project-art {
-    aspect-ratio: 1.5;
-  }
   .publication-year {
     grid-template-columns: 48px minmax(0, 1fr);
     gap: 20px;
@@ -361,6 +358,9 @@
   }
   .project-art {
     aspect-ratio: 1.9;
+  }
+  .project-art--insighttoast {
+    aspect-ratio: 1;
   }
   .project-title {
     display: flex;
