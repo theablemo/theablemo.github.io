@@ -3,8 +3,8 @@
     "title": "InsightToast: Proactive Information Retrieval & Glanceable Visualization in the Side Channel of Data-Rich Meetings",
     "authors": ["Mohammad Abolnejadian", "Matthew Brehmer"],
     "year": "2026",
-    "venue": "UIST ’26 · Forthcoming",
-    "paper": "https://arxiv.org/abs/2608.31115",
+    "venue": "UIST ’26",
+    "paper": "https://doi.org/10.1145/3830398.3830522",
     "id": "insighttoast"
   },
   {
